@@ -1,0 +1,36 @@
+---
+import { formatDate } from "@/lib/utils"
+import type { CollectionEntry } from "astro:content"
+
+type Props = { news: CollectionEntry<"news"> }
+const { news } = Astro.props
+const { title, date, category } = news.data
+---
+
+<li>
+  <time datetime={date.toISOString()}>{formatDate(date)}</time>
+  {category && <span class="cat">{category}</span>}
+  <a href={`/news/${news.id}`}>{title}</a>
+</li>
+
+<style>
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs);
+    padding-block: var(--space-2xs);
+    border-block-end: 1px solid var(--border);
+  }
+  time {
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
+    min-inline-size: 7.5em;
+  }
+  .cat {
+    font-size: var(--step--1);
+    padding-inline: var(--space-2xs);
+    background: color-mix(in oklab, var(--muted) 50%, transparent);
+    border-radius: var(--radius-full);
+  }
+</style>

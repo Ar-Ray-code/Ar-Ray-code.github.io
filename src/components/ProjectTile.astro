@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets"
+import type { CollectionEntry } from "astro:content"
+
+type Props = { project: CollectionEntry<"projects"> }
+const { project } = Astro.props
+const { title, description, image } = project.data
+---
+
+<li>
+  <a href={`/projects/${project.id}`}>
+    {image && <Image src={image} alt="" width={640} height={336} />}
+    <strong>{title}</strong>
+    <span>{description}</span>
+  </a>
+</li>
+
+<style>
+  li a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    text-decoration: none;
+    color: inherit;
+
+    :global(img) {
+      inline-size: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radius-md, 0.5rem);
+    }
+    strong {
+      font-weight: var(--font-weight-medium);
+    }
+    span {
+      font-size: var(--step--1);
+      color: var(--muted-foreground);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    &:hover strong {
+      text-decoration: underline;
+    }
+  }
+</style>

@@ -1,0 +1,197 @@
+---
+import { Image } from "astro:assets"
+import type { CollectionEntry } from "astro:content"
+
+type Props = { topics: CollectionEntry<"topics">[] }
+const { topics } = Astro.props
+const isExternal = (href: string) => /^https?:\/\//.test(href)
+---
+
+{topics.length > 0 && (
+    <topic-carousel aria-roledescription="carousel" aria-label="注目トピック">
+      <carousel-track>
+        {topics.map((t, i) => (
+          <a
+            class="slide"
+            href={t.data.link}
+            data-index={i}
+            aria-label={`${i + 1} / ${topics.length}: ${t.data.title}`}
+            {...(isExternal(t.data.link)
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+          >
+            <Image
+              src={t.data.image}
+              alt=""
+              width={1200}
+              height={514}
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+            <slide-caption>
+              <strong>{t.data.title}</strong>
+              <span>{t.data.description}</span>
+            </slide-caption>
+          </a>
+        ))}
+      </carousel-track>
+      {topics.length > 1 && (
+        <carousel-controls>
+          <button type="button" data-prev aria-label="前のトピック">‹</button>
+          <carousel-dots role="tablist" aria-label="トピックを選択">
+            {topics.map((t, i) => (
+              <button
+                type="button"
+                role="tab"
+                data-dot={i}
+                aria-label={t.data.title}
+                aria-selected={i === 0}
+              />
+            ))}
+          </carousel-dots>
+          <button type="button" data-next aria-label="次のトピック">›</button>
+        </carousel-controls>
+      )}
+    </topic-carousel>
+  )}
+
+<script>
+  class TopicCarousel extends HTMLElement {
+    connectedCallback() {
+      const track = this.querySelector<HTMLElement>("carousel-track")!
+      const slides = [...track.querySelectorAll<HTMLElement>(".slide")]
+      const dots = [...this.querySelectorAll<HTMLElement>("[data-dot]")]
+      let current = 0
+      let timer: number | undefined
+
+      const go = (i: number) => {
+        current = (i + slides.length) % slides.length
+        track.scrollTo({
+          left: slides[current].offsetLeft - track.offsetLeft,
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+        })
+      }
+      const sync = () => {
+        const i = Math.round(track.scrollLeft / track.clientWidth)
+        current = i
+        dots.forEach((d, n) => d.setAttribute("aria-selected", String(n === i)))
+      }
+      track.addEventListener("scroll", sync, { passive: true })
+      this.querySelector("[data-prev]")?.addEventListener("click", () =>
+        go(current - 1),
+      )
+      this.querySelector("[data-next]")?.addEventListener("click", () =>
+        go(current + 1),
+      )
+      dots.forEach((d, n) => d.addEventListener("click", () => go(n)))
+
+      const stop = () => window.clearInterval(timer)
+      const start = () => {
+        stop()
+        if (
+          slides.length > 1 &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          timer = window.setInterval(() => go(current + 1), 6000)
+      }
+      for (const ev of ["mouseenter", "focusin", "touchstart"])
+        this.addEventListener(ev, stop, { passive: true })
+      for (const ev of ["mouseleave", "focusout"])
+        this.addEventListener(ev, start)
+      start()
+    }
+  }
+  if (!customElements.get("topic-carousel"))
+    customElements.define("topic-carousel", TopicCarousel)
+</script>
+
+<style>
+  topic-carousel {
+    display: block;
+    position: relative;
+  }
+  carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: var(--radius-md, 0.5rem);
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  .slide {
+    position: relative;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    display: block;
+    text-decoration: none;
+    color: #fff;
+
+    :global(img) {
+      display: block;
+      inline-size: 100%;
+      aspect-ratio: 21 / 9;
+      object-fit: cover;
+    }
+  }
+  slide-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    padding: var(--space-m) var(--space-m) calc(var(--space-m) + 1.5rem);
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+
+    strong {
+      font-size: var(--step-2);
+      line-height: 1.2;
+      font-weight: var(--font-weight-medium);
+    }
+    span {
+      font-size: var(--step--1);
+      opacity: 0.9;
+    }
+  }
+  carousel-controls {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: var(--space-2xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+    button[data-prev],
+    button[data-next] {
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      padding-inline: var(--space-2xs);
+      cursor: pointer;
+    }
+  }
+  carousel-dots {
+    display: flex;
+    gap: var(--space-2xs);
+
+    button {
+      inline-size: 0.7rem;
+      block-size: 0.7rem;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 0.5);
+      cursor: pointer;
+
+      &[aria-selected="true"] {
+        background: #fff;
+      }
+    }
+  }
+</style>

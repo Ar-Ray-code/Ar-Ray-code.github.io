@@ -1,0 +1,66 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+import { formatDate } from "@/lib/utils"
+import { getCollection, render, type CollectionEntry } from "astro:content"
+
+export async function getStaticPaths() {
+  const news = await getCollection("news")
+  return news.map((entry) => ({ params: { id: entry.id }, props: { entry } }))
+}
+
+type Props = { entry: CollectionEntry<"news"> }
+
+const { entry } = Astro.props
+const { title, date, category, link } = entry.data
+const { Content } = await render(entry)
+const external = link && /^https?:\/\//.test(link)
+---
+
+<Layout crumbs={[{ label: title, href: `/news/${entry.id}` }]}>
+  <MetaPage slot="head" title={title} />
+  <article>
+    <p class="meta">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      {category && <span class="cat">{category}</span>}
+    </p>
+    <h1>{title}</h1>
+    <prose-content><Content /></prose-content>
+    {link && (
+        <p>
+          <a
+            href={link}
+            {...(external
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            >関連リンク{external ? " ↗" : " →"}</a>
+        </p>
+      )}
+    <p><a href="/news">← ニュース一覧へ</a></p>
+  </article>
+</Layout>
+
+<style>
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+
+    h1 {
+      font-size: var(--step-2);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+  .meta {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2xs);
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
+  }
+  .cat {
+    padding-inline: var(--space-2xs);
+    background: color-mix(in oklab, var(--muted) 50%, transparent);
+    border-radius: var(--radius-full);
+  }
+</style>

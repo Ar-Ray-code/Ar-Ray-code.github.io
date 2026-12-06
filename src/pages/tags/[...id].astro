@@ -1,0 +1,44 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import ProjectCard from "@/components/ProjectCard.astro"
+import Layout from "@/layouts/Layout.astro"
+import { getTags } from "@/lib/content"
+import type { CollectionEntry } from "astro:content"
+
+export async function getStaticPaths() {
+  const tags = await getTags()
+  return [...tags].map(([tag, projects]) => ({
+    params: { id: tag },
+    props: { tag, projects },
+  }))
+}
+
+type Props = { tag: string; projects: CollectionEntry<"projects">[] }
+
+const { tag, projects } = Astro.props
+---
+
+<Layout
+  crumbs={[
+    { label: "Tags", href: "/tags" },
+    { label: `#${tag}`, href: `/tags/${tag}` },
+  ]}
+>
+  <MetaPage
+    slot="head"
+    title={`Projects tagged "${tag}"`}
+    description={`A collection of projects tagged with ${tag}.`}
+    noindex
+  />
+  <ul>
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </ul>
+</Layout>
+
+<style>
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+</style>

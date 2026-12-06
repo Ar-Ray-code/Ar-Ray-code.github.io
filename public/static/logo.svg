@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor">
+  <style>
+    svg { color: #0a0a0a; }
+    @media (prefers-color-scheme: dark) { svg { color: #fafafa; } }
+  </style>
+  <path d="
+    M 10 10
+    H 66
+    A 24 24 0 0 1 90 34
+    V 56
+    H 26
+    V 90
+    H 10
+    Z
+    M 26 26
+    V 40
+    H 74
+    V 34
+    A 8 8 0 0 0 66 26
+    Z
+  " fill-rule="evenodd" />
+  <rect x="74" y="64" width="16" height="26" />
+</svg>

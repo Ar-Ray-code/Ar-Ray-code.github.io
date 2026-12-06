@@ -1,0 +1,139 @@
+---
+import Carousel from "@/components/Carousel.astro"
+import ProjectTile from "@/components/ProjectTile.astro"
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+import { SOCIALS } from "@/consts"
+import { getProjects } from "@/lib/content"
+import { formatDate } from "@/lib/utils"
+import { getCollection } from "astro:content"
+
+const topics = (await getCollection("topics")).sort(
+  (a, b) => a.data.order - b.data.order,
+)
+const projects = (await getProjects()).slice(0, 6)
+const news = (await getCollection("news"))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 5)
+const socials = SOCIALS.filter((s) => /^https?:\/\//.test(s.href))
+---
+
+<Layout wide>
+  <MetaPage slot="head" />
+
+  <section aria-label="注目トピック">
+    <Carousel topics={topics} />
+  </section>
+
+  <section>
+    <header>
+      <h2>作品</h2>
+      <a href="/projects">すべて見る →</a>
+    </header>
+    <ul class="tiles">
+      {projects.map((project) => <ProjectTile project={project} />)}
+    </ul>
+  </section>
+
+  <section>
+    <header>
+      <h2>ニュース</h2>
+      <a href="/news">すべて見る →</a>
+    </header>
+    <ul class="news">
+      {news.map((n) => (
+        <li>
+          <time datetime={n.data.date.toISOString()}>
+            {formatDate(n.data.date)}
+          </time>
+          {n.data.category && <span class="cat">{n.data.category}</span>}
+          <a href={`/news/${n.id}`}>{n.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <header><h2>URL</h2></header>
+    <ul class="sns">
+      {socials.map(({ href, label, icon: Icon }) => (
+        <li>
+          <Icon aria-hidden="true" />
+          <strong>{label}</strong>
+          <a href={href} target="_blank" rel="noopener noreferrer">{href}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  section {
+    margin-block-end: var(--space-xl);
+
+    > header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-block-end: var(--space-s);
+      padding-block-end: var(--space-3xs);
+      border-block-end: 2px solid var(--border);
+
+      h2 {
+        font-size: var(--step-1);
+        font-weight: var(--font-weight-medium);
+      }
+      a {
+        font-size: var(--step--1);
+      }
+    }
+  }
+  .tiles {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-m) var(--space-s);
+
+    @media (width < 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (width < 30rem) {
+      grid-template-columns: 1fr;
+    }
+  }
+  .news,
+  .sns {
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-2xs);
+      padding-block: var(--space-2xs);
+      border-block-end: 1px solid var(--border);
+    }
+  }
+  .news time {
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
+    min-inline-size: 7.5em;
+  }
+  .cat {
+    font-size: var(--step--1);
+    padding-inline: var(--space-2xs);
+    background: color-mix(in oklab, var(--muted) 50%, transparent);
+    border-radius: var(--radius-full);
+  }
+  .sns {
+    :global(svg) {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      align-self: center;
+    }
+    a {
+      color: var(--muted-foreground);
+      overflow-wrap: anywhere;
+    }
+  }
+</style>
