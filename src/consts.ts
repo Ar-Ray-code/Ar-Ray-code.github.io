@@ -12,8 +12,7 @@ export const SITE = {
   description: "Ar-Ray の作品とニュースを掲載しています。",
   locale: "ja-JP",
   dir: "ltr",
-  defaultPageImage: "/static/opengraph-image.png",
-  defaultPostImage: "/static/1200x630.png",
+  defaultImage: "/static/1200x630.png",
 } as const
 
 export const NAVIGATION = [
