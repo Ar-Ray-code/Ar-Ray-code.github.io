@@ -10,7 +10,7 @@ Ar-Ray の作品とニュースのサイトです。https://ar-ray-code.github.i
 |---|---|
 | 作品 | `src/content/projects/` |
 | ニュース | `src/content/news/` |
-| プロフィール（About） | `src/content/about/index.md` |
+| プロフィール | `src/content/profile/index.md` |
 | トップのスライド | `src/content/topics/` |
 | サイト名・URL 一覧 | `src/consts.ts` |
 

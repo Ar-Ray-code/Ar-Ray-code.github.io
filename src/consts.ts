@@ -17,9 +17,9 @@ export const SITE = {
 } as const
 
 export const NAVIGATION = [
-  { href: "/projects", label: "Projects" },
-  { href: "/news", label: "News" },
-  { href: "/about", label: "About" },
+  { href: "/projects", label: "作品" },
+  { href: "/news", label: "ニュース" },
+  { href: "/profile", label: "プロフィール" },
 ]
 
 export const SOCIALS: { href: string; label: string; icon: SvgComponent }[] = [

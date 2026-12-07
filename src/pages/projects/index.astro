@@ -8,8 +8,8 @@ const projects = await getProjects()
 ---
 
 <Layout>
-  <MetaPage slot="head" title="Projects" />
-  <h1>Projects</h1>
+  <MetaPage slot="head" title="作品" />
+  <h1>作品</h1>
   <ul>
     {projects.map((project) => <ProjectCard project={project} />)}
   </ul>

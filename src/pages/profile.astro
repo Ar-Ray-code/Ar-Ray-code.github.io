@@ -5,9 +5,9 @@ import TableOfContents from "@/components/TableOfContents.astro"
 import Layout from "@/layouts/Layout.astro"
 import { getEntry, render } from "astro:content"
 
-const entry = await getEntry("about", "index")
+const entry = await getEntry("profile", "index")
 if (!entry) {
-  throw new Error("Missing content entry: src/content/about/index.md")
+  throw new Error("Missing content entry: src/content/profile/index.md")
 }
 
 const { Content, headings } = await render(entry)

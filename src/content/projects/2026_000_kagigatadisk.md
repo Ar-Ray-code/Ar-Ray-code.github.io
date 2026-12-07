@@ -1,6 +1,6 @@
 ---
 title: "KagigataDisk"
-description: "あなたのアイデアを開放する鍵型ガジェット - スイッチサイエンスで販売中"
+description: "アイデアを解錠する基板 - スイッチサイエンスで販売中"
 date: "2026-10-28"
 tags: ["電子工作", "物販", "OSS"]
 image: "./assets/project-a/kagigatadisk_slot.jpg"

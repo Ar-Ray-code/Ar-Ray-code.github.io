@@ -1,5 +1,5 @@
 ---
-title: "About"
+title: "プロフィール"
 ---
 
 ## Ar-Ray（えいあーるれい）

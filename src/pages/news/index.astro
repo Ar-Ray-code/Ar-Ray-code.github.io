@@ -10,8 +10,8 @@ const news = (await getCollection("news")).sort(
 ---
 
 <Layout>
-  <MetaPage slot="head" title="News" />
-  <h1>News</h1>
+  <MetaPage slot="head" title="ニュース" />
+  <h1>ニュース</h1>
   <ul>
     {news.map((n) => <NewsItem news={n} />)}
   </ul>

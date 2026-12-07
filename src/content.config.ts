@@ -47,15 +47,15 @@ const news = defineCollection({
   }),
 })
 
-const about = defineCollection({
+const profile = defineCollection({
   loader: glob({
     pattern: "[^_]*.md",
-    base: "./src/content/about",
+    base: "./src/content/profile",
   }),
   schema: z.object({
-    title: z.string().default("About"),
+    title: z.string().default("プロフィール"),
     description: z.string().optional(),
   }),
 })
 
-export const collections = { projects, topics, news, about }
+export const collections = { projects, topics, news, profile }
