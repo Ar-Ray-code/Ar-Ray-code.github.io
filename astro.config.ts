@@ -7,6 +7,7 @@ import {
 } from "./src/lib/expressive-code"
 import { temmlMath } from "./src/lib/math"
 import { calloutDirective } from "./src/lib/callout"
+import { videoEmbed } from "./src/lib/video-embed"
 import { externalLinks } from "./src/lib/external-links"
 import { headingNamespace } from "./src/lib/heading-namespace"
 import { headingAnchors } from "./src/lib/heading-anchors"
@@ -26,7 +27,12 @@ export default defineConfig({
     syntaxHighlight: false,
     processor: satteri({
       features: { directive: true, math: true },
-      mdastPlugins: [calloutDirective, inlineExpressiveCode, temmlMath],
+      mdastPlugins: [
+        calloutDirective,
+        videoEmbed,
+        inlineExpressiveCode,
+        temmlMath,
+      ],
       hastPlugins: [
         externalLinks,
         blockExpressiveCode,

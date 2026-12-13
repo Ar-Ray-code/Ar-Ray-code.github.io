@@ -9,7 +9,7 @@ const { title, date, category } = news.data
 
 <li>
   <time datetime={date.toISOString()}>{formatDate(date)}</time>
-  {category && <span class="cat">{category}</span>}
+  {category.map((c) => <span class="cat">{c}</span>)}
   <a href={`/news/${news.id}`}>{title}</a>
 </li>
 

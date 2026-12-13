@@ -46,7 +46,7 @@ const socials = SOCIALS.filter((s) => /^https?:\/\//.test(s.href))
           <time datetime={n.data.date.toISOString()}>
             {formatDate(n.data.date)}
           </time>
-          {n.data.category && <span class="cat">{n.data.category}</span>}
+          {n.data.category.map((c) => <span class="cat">{c}</span>)}
           <a href={`/news/${n.id}`}>{n.data.title}</a>
         </li>
       ))}
